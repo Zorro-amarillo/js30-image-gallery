@@ -37,6 +37,12 @@ body {
     filter: invert(29%) sepia(94%) saturate(5296%) hue-rotate(207deg) brightness(93%) contrast(89%);
 }
 
+.header-title {
+    color: white;
+    margin-left: 20px;
+    margin-right: auto;
+}
+
 .search-form {
     width: 350px;
     height: 30px;
@@ -56,13 +62,39 @@ body {
 
 /* Header styles end */
 
+/* Main styles start */
+
+.img-container {
+    display: flex;
+    justify-content: space-around;
+    flex-wrap: wrap;
+    row-gap: 25px;
+}
+
+.gallery-block {
+    width: 32%;
+    height: 300px;
+    position: relative;
+}
+
+.gallery-img {
+    position: absolute;
+    left: 0;
+    top: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* Main styles end */
+
 /* Footer styles start */
 
 .footer-container {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    padding: 0 70px;
+    padding: 20px 70px 10px;
     font-size: 20px;
 }
 
