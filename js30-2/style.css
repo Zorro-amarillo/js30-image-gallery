@@ -1,10 +1,23 @@
+@font-face {
+    font-family: 'Playfair Display';
+    src: url("assets/fonts/PlayfairDisplay-Regular.ttf");
+    font-weight: 400;
+}
+
+@font-face {
+    font-family: 'Playfair Display';
+    src: url("assets/fonts/PlayfairDisplay-Bold.ttf");
+    font-weight: 700;
+}
+
 html {
     background-color: black;
 }
 
 body {
+    font-family: 'Playfair Display';
     min-height: 100vh;
-    margin: 0; 
+    margin: 0;
     padding: 0;
     display: flex;
     flex-direction: column;
@@ -38,26 +51,53 @@ body {
 }
 
 .header-title {
+    font-weight: 700;
     color: white;
     margin-left: 20px;
     margin-right: auto;
 }
 
 .search-form {
+    font-weight: 400;
     width: 350px;
     height: 30px;
-    border: 5px solid #0E64D3;
-    border-radius: 30px;
+    border: none;
     background: rgba(0, 0, 0, 0.5);
     color: #FF0084;
     padding-left: 15px;
     font-size: 20px;
     outline: none;
+    border-radius: 30px;
 }
 
 .search-form::placeholder {
     color: #FF0084;
     font-size: 20px;
+}
+
+.search {
+    display: flex;
+    align-items: center;
+    border: 5px solid #0E64D3;
+    border-radius: 30px;
+    outline: none;
+}
+
+.search-btn {
+    background: transparent;
+    border: none;
+    outline: none;
+}
+
+.search-icon {
+    filter: invert(100%) sepia(0%) saturate(7475%) hue-rotate(109deg) brightness(99%) contrast(109%);
+    width: 20px;
+    height: 20px;
+    margin-right: 10px;
+}
+
+.search-icon:hover {
+    filter: invert(24%) sepia(39%) saturate(5066%) hue-rotate(206deg) brightness(96%) contrast(89%);
 }
 
 /* Header styles end */
@@ -105,11 +145,13 @@ body {
 }
 
 .footer-c-item {
+    font-weight: 400;
     display: inline-block;
     color: white;
 }
 
 .footer-gh-link {
+    font-weight: 400;
     text-decoration: none;
     color: white;
     transition: .3s;
