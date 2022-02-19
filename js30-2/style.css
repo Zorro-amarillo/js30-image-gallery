@@ -49,6 +49,7 @@ body {
 
 .logo:hover {
     filter: invert(29%) sepia(94%) saturate(5296%) hue-rotate(207deg) brightness(93%) contrast(89%);
+    cursor: pointer;
 }
 
 .header-title {

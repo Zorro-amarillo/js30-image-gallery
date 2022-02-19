@@ -13,12 +13,10 @@
 <!-- Header start -->
     <header>
         <div class="container header-container">
-            <img src="assets/svg/logo.svg" alt="logo" class="logo">
+            <img src="assets/svg/logo.svg" alt="logo" title="main page" class="logo">
             <h1 class="header-title">flickr API</h1>
-            <form>
-                <div class="search">
-                    <input type="search" class="search-form" placeholder="Search" autocomplete="off" autofocus><button type="submit" class="search-btn"><img src="assets/svg/search.svg" alt="" class="search-icon"></button>
-                </div>
+            <form class="search">
+                    <input type="search" class="search-form" placeholder="Search" autocomplete="off" autofocus onclick="getData(url); return false;"><button class="search-btn"><img src="assets/svg/search.svg" alt="" class="search-icon"></button>
             </form>
         </div>
     </header>
