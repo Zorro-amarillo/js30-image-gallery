@@ -15,12 +15,12 @@ getData(url);
 function showData(data) {
     for (let i = 0; i < data.photos.photo.length; i++) {
         const div = document.createElement('div');
-        div.classList.add('gallery-block')
+        div.classList.add('gallery-block');
         const img = document.createElement('img');
-        img.classList.add('gallery-img')
+        img.classList.add('gallery-img');
         img.src = data.photos.photo[i].url_m;
         img.alt = `image`;
-        div.appendChild(img)
+        div.appendChild(img);
         galleryContainer.append(div);
     }
 }
@@ -41,10 +41,11 @@ search.addEventListener('submit', function(event) {
 
 // logo onclick
 
-const logo = document.querySelector('.logo')
+const logo = document.querySelector('.logo');
+
 logo.addEventListener('click', function() {
-    window.location.reload ()
-})
+    window.location.reload ();
+});
 
 // Self-check
 
