@@ -1,38 +1,41 @@
-let url = 'https://www.flickr.com/services/rest/?method=flickr.photos.search&per_page=30&api_key=87e33cb77ef4a0bf137d857330aa1f11&tags=tenerife&tag_mode=all&extras=url_m&format=json&nojsoncallback=1';
 const galleryContainer = document.querySelector('.img-container');
+
+let url = 'https://www.flickr.com/services/rest/?method=flickr.photos.search&per_page=30&api_key=87e33cb77ef4a0bf137d857330aa1f11&tags=tenerife&tag_mode=all&extras=url_m&format=json&nojsoncallback=1';
 
 // Get data from API
 
 async function getData(url) {
     const res = await fetch(url);
     const data = await res.json();
+
     showData(data);
 }
+
 getData(url);
 
 // Insert img in html
 
 function showData(data) {
     for (let i = 0; i < data.photos.photo.length; i++) {
-        const div = document.createElement('div');
+        const div = document.createElement('div'),
+            img = document.createElement('img');
+
+        galleryContainer.append(div);
+        div.appendChild(img);
         div.classList.add('gallery-block');
-        const img = document.createElement('img');
         img.classList.add('gallery-img');
         img.src = data.photos.photo[i].url_m;
         img.alt = `image`;
-        div.appendChild(img);
-        galleryContainer.append(div);
     }
 }
 
 // Change images
 
-const search = document.querySelector('.search');
-const searchForm = document.querySelector('.search-form');
+const search = document.querySelector('.search'),
+    searchForm = document.querySelector('.search-form');
 
 search.addEventListener('submit', function(event) {
     let newUrl = `https://www.flickr.com/services/rest/?method=flickr.photos.search&per_page=30&api_key=87e33cb77ef4a0bf137d857330aa1f11&tags=${searchForm.value}&tag_mode=all&extras=url_m&format=json&nojsoncallback=1`;
-    const button = document.querySelector('.search-btn');
 
     event.preventDefault();
     galleryContainer.innerHTML = '';
