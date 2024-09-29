@@ -10,6 +10,7 @@ async function getData(url) {
     const res = await fetch(url);
     const data = await res.json();
 
+    console.log(data);
     showData(data);
 }
 
@@ -18,6 +19,13 @@ getData(url);
 // Insert img in html
 
 function showData(data) {
+    if (data.photos.photo.length === 0) {
+        const errorText = document.createElement('div');
+        galleryContainer.append(errorText);
+        errorText.classList.add('error-text');
+        errorText.textContent = 'Nothing is found. Please, check your search query.';
+    }
+
     for (let i = 0; i < data.photos.photo.length; i++) {
         const div = document.createElement('div'),
             img = document.createElement('img');

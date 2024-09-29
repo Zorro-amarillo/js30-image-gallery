@@ -139,6 +139,11 @@ body {
     filter: brightness(85%);
 }
 
+.error-text {
+    font-size: 32px;
+    color: #FFFFFF;
+}
+
 /* Main styles end */
 
 /* Footer styles start */
