@@ -77,6 +77,10 @@ body {
     font-size: 20px;
 }
 
+.search-form::-webkit-search-cancel-button {
+    background-color: red;
+}
+
 .search {
     display: flex;
     align-items: center;
@@ -86,6 +90,7 @@ body {
 }
 
 .search-btn {
+    display: flex;
     background: transparent;
     border: none;
     outline: none;
@@ -96,6 +101,7 @@ body {
     width: 20px;
     height: 20px;
     margin-right: 10px;
+    transition: .3s;
 }
 
 .search-icon:hover {
@@ -243,6 +249,5 @@ body {
         width: 250px;
     }
 }
-
 
 /* Media styles end */

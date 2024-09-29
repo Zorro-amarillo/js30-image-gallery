@@ -1,6 +1,8 @@
-const galleryContainer = document.querySelector('.img-container');
+const galleryContainer = document.querySelector('.img-container'),
+    search = document.querySelector('.search'),
+    searchForm = document.querySelector('.search-form');
 
-let url = 'https://www.flickr.com/services/rest/?method=flickr.photos.search&per_page=30&api_key=87e33cb77ef4a0bf137d857330aa1f11&tags=tenerife&tag_mode=all&extras=url_m&format=json&nojsoncallback=1';
+let url = 'https://www.flickr.com/services/rest/?method=flickr.photos.search&per_page=30&api_key=87e33cb77ef4a0bf137d857330aa1f11&tags=tenerif&tag_mode=all&extras=url_m&format=json&nojsoncallback=1';
 
 // Get data from API
 
@@ -31,16 +33,20 @@ function showData(data) {
 
 // Change images
 
-const search = document.querySelector('.search'),
-    searchForm = document.querySelector('.search-form');
+search.addEventListener('submit', changeImages);
 
-search.addEventListener('submit', function(event) {
-    let newUrl = `https://www.flickr.com/services/rest/?method=flickr.photos.search&per_page=30&api_key=87e33cb77ef4a0bf137d857330aa1f11&tags=${searchForm.value}&tag_mode=all&extras=url_m&format=json&nojsoncallback=1`;
+function changeImages(event) {
+    url = `https://www.flickr.com/services/rest/?method=flickr.photos.search&per_page=30&api_key=87e33cb77ef4a0bf137d857330aa1f11&tags=${searchForm.value}&tag_mode=all&extras=url_m&format=json&nojsoncallback=1`;
+
+    if (searchForm.value === '') {
+        url = 'https://www.flickr.com/services/rest/?method=flickr.photos.search&per_page=30&api_key=87e33cb77ef4a0bf137d857330aa1f11&tags=tenerif&tag_mode=all&extras=url_m&format=json&nojsoncallback=1';
+    }
 
     event.preventDefault();
     galleryContainer.innerHTML = '';
-    getData(newUrl);
-});
+
+    getData(url);
+}
 
 // logo onclick
 
