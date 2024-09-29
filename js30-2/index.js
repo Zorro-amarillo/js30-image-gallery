@@ -2,7 +2,7 @@ const galleryContainer = document.querySelector('.img-container'),
     search = document.querySelector('.search'),
     searchForm = document.querySelector('.search-form');
 
-let url = 'https://www.flickr.com/services/rest/?method=flickr.photos.search&per_page=30&api_key=87e33cb77ef4a0bf137d857330aa1f11&tags=tenerif&tag_mode=all&extras=url_m&format=json&nojsoncallback=1';
+let url = 'https://www.flickr.com/services/rest/?method=flickr.photos.search&per_page=30&api_key=87e33cb77ef4a0bf137d857330aa1f11&tags=tenerif&tag_mode=all&extras=url_c&format=json&nojsoncallback=1';
 
 // Get data from API
 
@@ -34,7 +34,7 @@ function showData(data) {
         div.appendChild(img);
         div.classList.add('gallery-block');
         img.classList.add('gallery-img');
-        img.src = data.photos.photo[i].url_m;
+        img.src = data.photos.photo[i].url_c;
         img.alt = `image`;
     }
 }
@@ -44,10 +44,10 @@ function showData(data) {
 search.addEventListener('submit', changeImages);
 
 function changeImages(event) {
-    url = `https://www.flickr.com/services/rest/?method=flickr.photos.search&per_page=30&api_key=87e33cb77ef4a0bf137d857330aa1f11&tags=${searchForm.value}&tag_mode=all&extras=url_m&format=json&nojsoncallback=1`;
+    url = `https://www.flickr.com/services/rest/?method=flickr.photos.search&per_page=30&api_key=87e33cb77ef4a0bf137d857330aa1f11&tags=${searchForm.value}&tag_mode=all&extras=url_c&format=json&nojsoncallback=1`;
 
     if (searchForm.value === '') {
-        url = 'https://www.flickr.com/services/rest/?method=flickr.photos.search&per_page=30&api_key=87e33cb77ef4a0bf137d857330aa1f11&tags=tenerif&tag_mode=all&extras=url_m&format=json&nojsoncallback=1';
+        url = 'https://www.flickr.com/services/rest/?method=flickr.photos.search&per_page=30&api_key=87e33cb77ef4a0bf137d857330aa1f11&tags=tenerif&tag_mode=all&extras=url_c&format=json&nojsoncallback=1';
     }
 
     event.preventDefault();
