@@ -3,6 +3,7 @@ const galleryContainer = document.querySelector('.img-container'),
     searchForm = document.querySelector('.search-form');
 
 let url = 'https://www.flickr.com/services/rest/?method=flickr.photos.search&per_page=30&api_key=87e33cb77ef4a0bf137d857330aa1f11&tags=tenerif&tag_mode=all&extras=url_c&format=json&nojsoncallback=1';
+let modalBg;
 
 // Get data from API
 
@@ -10,7 +11,6 @@ async function getData(url) {
     const res = await fetch(url);
     const data = await res.json();
 
-    console.log(data);
     showData(data);
 }
 
@@ -63,6 +63,53 @@ const logo = document.querySelector('.logo');
 logo.addEventListener('click', function() {
     window.location.reload ();
 });
+
+// Scale on a click
+
+galleryContainer.addEventListener('click', (e) => {
+    if (e.target.classList.contains('gallery-img')) {
+        showModal(e);
+    }
+});
+
+function showModal(e) {
+    const modalWrap = document.createElement('div'),
+        modalCloseBtn = document.createElement('div');
+    modalBg = document.createElement('div'),
+    modalImg = document.createElement('img');
+
+    document.body.prepend(modalBg);
+    modalBg.append(modalWrap);
+    modalWrap.append(modalCloseBtn, modalImg);
+
+    modalBg.classList.add('modal-bg');
+    modalWrap.classList.add('modal-wrap');
+    modalCloseBtn.classList.add('modal-close-btn');
+    modalImg.src = e.target.src;
+    modalImg.classList.add('modal-img');
+
+    setTimeout(() => {
+        modalBg.classList.add('modal-bg_active');
+    }, 0);
+
+    document.body.style.overflow = 'hidden';
+
+    modalBg.addEventListener('click', (e) => {
+        if (!e.target.classList.contains('modal-img')) {
+            hideModal(e);
+        }
+    });
+}
+
+function hideModal(e) {
+    modalBg.classList.remove('modal-bg_active');
+
+    setTimeout(() => {
+        modalBg.remove();
+    }, 500);
+
+    document.body.style.overflow = '';
+}
 
 // Self-check
 
