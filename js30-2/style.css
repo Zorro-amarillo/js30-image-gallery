@@ -83,6 +83,11 @@ body {
 
 .search-form::-webkit-search-cancel-button {
     background-color: red;
+    transition: .3s;
+}
+
+.search-form::-webkit-search-cancel-button:hover {
+    cursor: pointer
 }
 
 .search {
@@ -110,6 +115,7 @@ body {
 
 .search-icon:hover {
     filter: invert(24%) sepia(39%) saturate(5066%) hue-rotate(206deg) brightness(96%) contrast(89%);
+    cursor: pointer
 }
 
 /* Header styles end */
